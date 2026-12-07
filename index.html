@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mis XV Años - Yaretzi</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Pinyon+Script&family=Montserrat:wght@300;500&family=Cormorant+Garamond:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--w:#6d0a1a;--w2:#9b1530;--k:#0a0506;--g:#d4af37;--g2:#f6e7a9;--c:#f8f1e4}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Montserrat',sans-serif;background:var(--k);color:var(--c);overflow-x:hidden}
+body.lock{overflow:hidden;height:100vh}
+.gold{background:linear-gradient(90deg,#b8902a,#fff3b0,#d4af37,#fff3b0,#b8902a);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite}
+@keyframes shine{to{background-position:-250% 0}}
+@keyframes pulse{50%{box-shadow:0 0 35px 8px rgba(212,175,55,.6)}}
+@keyframes bulb{50%{border-color:var(--g);box-shadow:0 0 18px rgba(212,175,55,.7)}}
+@keyframes fl{50%{transform:translateY(-8px)}}
+@keyframes sw{from{transform:rotate(-20deg)}to{transform:rotate(20deg)}}
+@keyframes up{0%{opacity:0;transform:translate(0,0) scale(.4) rotate(0)}15%{opacity:.9}100%{opacity:0;transform:translate(25px,-105vh) scale(1) rotate(360deg)}}
+@keyframes mq{to{transform:translateX(-50%)}}
+@keyframes flash{0%{opacity:0}30%{opacity:1}100%{opacity:0}}
+/* PORTADA + CLAQUETA */
+#cover,#clap{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transition:opacity 1.2s,visibility 1.2s}
+#cover{z-index:3000;background:linear-gradient(rgba(10,5,6,.45),rgba(10,5,6,.85)),url(assets/1.jpg) center/cover}
+#clap{z-index:2900;background:radial-gradient(circle,var(--w2),var(--k) 75%)}
+.hide{opacity:0;visibility:hidden;pointer-events:none}
+.tag{font-family:Cinzel,serif;font-size:13px;letter-spacing:7px;text-transform:uppercase;color:var(--g2)}
+.script{font-family:'Pinyon Script',cursive;line-height:1.1}
+.btn{display:inline-block;margin-top:30px;padding:17px 34px;border:1px solid var(--g);background:linear-gradient(135deg,#8a6a14,var(--g),#8a6a14);color:#1a0a0a;font:500 12px Montserrat;letter-spacing:3px;text-transform:uppercase;text-decoration:none;cursor:pointer;border-radius:2px;animation:pulse 2.5s infinite;position:relative;z-index:5}
+.btn.alt{background:transparent;color:var(--g2);animation:none}
+.board{width:min(340px,86vw);cursor:pointer;animation:fl 3s ease-in-out infinite}
+.stick{height:46px;background:repeating-linear-gradient(-45deg,#f5f5f5 0 22px,#111 22px 44px);border:3px solid #f5f5f5;transform-origin:0 100%;transform:rotate(-24deg);transition:transform .18s cubic-bezier(.6,0,1,.6);margin-bottom:4px;border-radius:4px 4px 0 0}
+.go .stick{transform:rotate(0)}
+.slate{background:#111;border:3px solid #f5f5f5;padding:24px 14px;box-shadow:0 0 45px rgba(212,175,55,.5)}
+.slate .t{font:600 13px Cinzel;letter-spacing:6px;color:#fff}
+.slate .n{font-size:68px;margin:6px 0 14px}
+.row{display:flex;justify-content:space-around;border-top:1px solid #555;padding-top:12px;font:300 9px Montserrat;letter-spacing:2px;color:#aaa;text-transform:uppercase}
+.row b{display:block;color:#fff;font:600 14px Cinzel;margin-top:5px}
+.hint{margin-top:26px;font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--g2);animation:fl 2s infinite}
+#flash{position:fixed;inset:0;background:#fff;opacity:0;z-index:3500;pointer-events:none}
+#flash.on{animation:flash .7s}
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding:30px 20px 90px;position:relative;overflow:hidden;background:linear-gradient(rgba(10,5,6,.2),rgba(10,5,6,.9)),url(assets/1.jpg) center/cover}
+.beam{position:absolute;top:-10%;width:45vw;height:120%;background:linear-gradient(rgba(255,240,180,.4),transparent 70%);clip-path:polygon(45% 0,55% 0,100% 100%,0 100%);transform-origin:50% 0;animation:sw 7s ease-in-out infinite alternate;mix-blend-mode:screen}
+.hero h1{font-size:clamp(78px,24vw,130px);position:relative;filter:drop-shadow(0 4px 12px #000)}
+/* SECCIONES */
+.sec{padding:90px 20px;text-align:center;position:relative;overflow:hidden}
+.wine{background:radial-gradient(circle at 50% 0,var(--w2),var(--w) 60%,#3a0510)}
+.blk{background:var(--k)}
+.ttl{font:600 13px Cinzel;letter-spacing:5px;text-transform:uppercase;color:var(--g2);margin-bottom:14px}
+.big{font:500 34px 'Cormorant Garamond',serif;line-height:1.25}
+.txt{font:italic 400 22px 'Cormorant Garamond',serif;line-height:1.6;max-width:560px;margin:16px auto;color:#e9dcc8}
+.nm{font:400 clamp(30px,9.5vw,42px) 'Pinyon Script',cursive;line-height:1.3;max-width:100%;padding:0 6px;overflow-wrap:break-word;text-wrap:balance}
+.fm{font:600 clamp(34px,11vw,46px) Cinzel,serif;letter-spacing:6px;margin:18px 0 6px;max-width:100%}
+.ic{width:36px;height:36px;margin:0 auto 16px;stroke:var(--g);fill:none;stroke-width:1.4;display:block}
+.rv{opacity:0;transform:translateY(40px);transition:all 1.1s cubic-bezier(.25,1,.5,1)}
+.rv.in{opacity:1;transform:none}
+.marq{border:4px dotted var(--g2);animation:bulb 1.2s steps(2) infinite;border-radius:4px}
+/* FOTOS */
+.poster{max-width:360px;margin:36px auto;background:#000;border:3px solid var(--g);padding:14px 12px 10px;box-shadow:0 0 35px rgba(212,175,55,.35)}
+.poster img,.frame img{width:100%;height:auto;display:block}
+.pt{font:400 10px Cinzel;letter-spacing:4px;color:var(--g2);margin:9px 0;text-transform:uppercase}
+.pn{font:400 54px 'Pinyon Script',cursive;line-height:1.1}
+.frame{max-width:380px;margin:36px auto;border:3px solid var(--g);box-shadow:0 0 30px rgba(0,0,0,.6),0 0 25px rgba(212,175,55,.3)}
+.filmf{max-width:380px;margin:36px auto;background:#000;padding:12px 0;border-left:22px dotted #e8e0d0;border-right:22px dotted #e8e0d0}
+.filmf img{width:100%;height:auto;display:block}
+/* CALENDARIO / CUENTA */
+.cal{max-width:340px;margin:30px auto;padding:30px 20px;background:var(--c);color:#2a0a10;border-radius:3px;box-shadow:0 15px 45px rgba(0,0,0,.5)}
+.cal h3{font:600 20px Cinzel;letter-spacing:4px;color:var(--w);margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.grid i{font:500 11px Montserrat;font-style:normal;color:var(--w2)}
+.grid span{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font:500 19px 'Cormorant Garamond',serif}
+.grid .on{background:var(--w);color:var(--g2);border-radius:50%;animation:pulse 2s infinite}
+.cd{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:18px 0}
+.cd div{min-width:68px;padding:14px 8px;background:rgba(0,0,0,.45)}
+.cd b{display:block;font:600 30px Cinzel;color:#fff}
+.cd small{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--g2)}
+/* ITINERARIO / MAPAS */
+.tm{font:500 40px 'Cormorant Garamond',serif;color:var(--g2);margin-top:30px}
+.loc{max-width:560px;margin:0 auto 60px}
+.map{height:300px;margin:20px 0 6px;border:3px solid var(--g)}
+.map iframe{width:100%;height:100%;border:0}
+.swatch{width:70px;height:70px;border-radius:50%;margin:20px auto;background:radial-gradient(circle at 30% 30%,#b3203a,var(--w));box-shadow:0 0 25px var(--w2);border:2px solid var(--g)}
+/* FILM STRIP + STACK */
+.strip{overflow:hidden;background:#000;border-top:14px dotted #e8e0d0;border-bottom:14px dotted #e8e0d0;padding:8px 0;margin:40px -20px}
+.strip div{display:flex;gap:10px;width:max-content;animation:mq 35s linear infinite}
+.strip img{height:230px;width:auto}
+.stack{position:relative;width:min(320px,80vw);height:470px;margin:30px auto;cursor:pointer}
+.stack div{position:absolute;inset:0;background:#000;border:3px solid var(--g);padding:6px;border-radius:6px;transform-origin:center bottom;box-shadow:0 15px 35px rgba(0,0,0,.6)}
+.stack img{width:100%;height:100%;object-fit:contain}
+/* FORMS */
+.fg{max-width:400px;margin:0 auto 18px}
+.in{width:100%;padding:16px 0;background:transparent;border:0;border-bottom:1px solid rgba(246,231,169,.4);color:var(--c);font:400 15px Montserrat;text-align:center;outline:0}
+.in::placeholder{color:#c9b9a0}
+select.in option{color:#000}
+textarea.in{min-height:90px}
+.ticket{max-width:330px;margin:24px auto 50px;padding:36px 20px;background:linear-gradient(135deg,#8a6a14,var(--g),#f6e7a9,var(--g));color:#2a0a10;border-radius:6px;box-shadow:0 0 40px rgba(212,175,55,.5)}
+.ticket b{display:block;font:600 58px Cinzel}
+footer{padding:40px 20px 90px;text-align:center;background:#000;font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--g2);opacity:.8}
+/* MÚSICA + DESTELLOS */
+#mb{position:fixed;right:24px;bottom:24px;width:50px;height:50px;border-radius:50%;border:1px solid var(--g);background:var(--w);color:var(--g2);font-size:15px;z-index:2000;cursor:pointer;opacity:0;visibility:hidden;box-shadow:0 0 20px rgba(212,175,55,.5);transition:.6s}
+#mb.show{opacity:1;visibility:visible}
+#sp{position:fixed;inset:0;pointer-events:none;z-index:1500;overflow:hidden}
+#sp i{position:absolute;bottom:-30px;opacity:0;background:url('data:image/svg+xml;utf8,<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 0C12 5.5 16.5 10 22 10C16.5 10 12 14.5 12 20C12 14.5 7.5 10 2 10C7.5 10 12 5.5 12 0Z" fill="%23f6e7a9"/></svg>') center/contain no-repeat;animation:up linear infinite}
+#main{display:none}
+.ttl,.big,.txt,.tag{max-width:100%;overflow-wrap:break-word}
+@media(max-width:420px){
+.sec{padding:70px 16px}
+.btn{padding:15px 20px;letter-spacing:2px;max-width:100%;white-space:normal;line-height:1.4}
+.cd{gap:6px}.cd div{min-width:56px;padding:10px 4px}.cd b{font-size:24px}
+.big{font-size:30px}.txt{font-size:20px}
+.map{height:250px}
+.stack{height:430px}
+.strip img{height:190px}
+.tag{letter-spacing:5px}
+}
+</style>
+</head>
+<body class="lock">
+<audio id="au" src="assets/song.mp3" loop></audio>
+<div id="sp"></div><div id="flash"></div>
+<button id="mb" onclick="tm()" aria-label="Música">❚❚</button>
+
+<!-- Antes del sobre -->
+<div id="cover">
+  <div class="tag">Mis XV Años</div>
+  <h1 class="script gold" style="font-size:clamp(80px,24vw,120px);margin-top:8px">Yaretzi</h1>
+  <div class="tag" style="margin-top:6px">Una noche de película</div>
+  <button class="btn" onclick="showInv()">Mostrar invitación</button>
+</div>
+
+<!-- Claqueta -->
+<div id="clap">
+  <div class="board" id="board" onclick="action()">
+    <div class="stick"></div>
+    <div class="slate">
+      <div class="t">MIS XV</div>
+      <div class="n script gold">Yaretzi</div>
+      <div class="row"><span>Escena<b>06·02·27</b></span><span>Toma<b>XV</b></span><span>Directora<b>Yaretzi</b></span></div>
+    </div>
+  </div>
+  <div class="hint">Toca la claqueta · ¡Acción!</div>
+</div>
+
+<main id="main">
+<!-- HERO -->
+<section class="hero">
+  <div class="beam" style="left:0"></div><div class="beam" style="right:0;animation-direction:alternate-reverse"></div>
+  <div class="tag rv">Mis XV Años</div>
+  <h1 class="script gold rv">Yaretzi</h1>
+  <div class="tag rv" style="margin-bottom:10px">Galvan Tapia</div>
+  <div class="tag rv">Sábado 6 de Febrero · 2027</div>
+</section>
+
+<!-- Mensaje -->
+<section class="sec wine">
+  <svg class="ic rv" viewBox="0 0 24 24"><path d="M12 2l2.4 6.9L21 9l-5.5 4.3L17 21l-5-3.9L7 21l1.5-7.7L3 9l6.6-.1z" stroke-linejoin="round"/></svg>
+  <div class="ttl rv">Mensaje especial</div>
+  <p class="txt rv">Su presencia, cariño y buenos deseos harán de este día un momento inolvidable para mí. Gracias por acompañarme en esta hermosa etapa de mi vida y por formar parte de los recuerdos que atesoraré para siempre.</p>
+  <figure class="poster rv"><div class="pt">Estreno especial</div><img src="assets/2.jpg" alt="Yaretzi"><div class="pn gold">Yaretzi</div><div class="pt">La historia de una quinceañera</div></figure>
+</section>
+
+<!-- Fecha -->
+<section class="sec blk">
+  <svg class="ic rv" viewBox="0 0 24 24"><path d="M7 3v3M17 3v3M4 9h16M5 6h14a1 1 0 011 1v12a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1z" stroke-linecap="round"/></svg>
+  <div class="ttl rv">Será un honor contar con tu presencia el</div>
+  <div class="big gold rv" style="font-size:42px">6 de Febrero</div>
+  <div class="ttl rv" style="margin-top:6px">2027</div>
+  <div class="cal rv"><h3>FEBRERO</h3><div class="grid" id="grid"></div></div>
+  <div class="ttl rv">Cuenta atrás</div>
+  <div class="cd marq rv" style="display:inline-flex;padding:10px">
+    <div><b id="d">00</b><small>Días</small></div><div><b id="h">00</b><small>Hrs</small></div><div><b id="m">00</b><small>Min</small></div><div><b id="s">00</b><small>Seg</small></div>
+  </div><br>
+  <a class="btn rv" target="_blank" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=XV+A%C3%B1os+de+Yaretzi&dates=20270206T193000Z/20270207T070000Z&details=Celebremos+juntos+este+d%C3%ADa+tan+especial">Agendar evento</a>
+  <figure class="filmf rv"><img src="assets/3.jpg" alt="Yaretzi"></figure>
+</section>
+
+<!-- Familia -->
+<section class="sec wine">
+  <svg class="ic rv" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.2C.3 8.4 2 4.8 5.4 4.2 7.6 3.8 9.8 5 12 7.8 14.2 5 16.4 3.8 18.6 4.2 22 4.8 23.7 8.4 22 11.8 19.5 16.4 12 21 12 21z" stroke-linejoin="round"/></svg>
+  <div class="ttl rv">Con el amor de mis padres</div>
+  <div class="nm gold rv">Vianet López Luviano</div><div class="ttl rv">&amp;</div><div class="nm gold rv">Nicolás Israel Galván Tapia</div>
+  <div class="frame rv"><img src="assets/4.jpg" alt="Mis padres"></div>
+  <div class="ttl rv" style="margin-top:50px">Y mis padrinos</div>
+  <div class="nm gold rv">Imelda López Luviano</div><div class="ttl rv">&amp;</div><div class="nm gold rv">Antonio López Luviano</div>
+  <figure class="poster rv"><div class="pt">Con la participación estelar de</div><img src="assets/5.jpg" alt="Padrinos"><div class="pt">Mis padrinos</div></figure>
+</section>
+
+<!-- Itinerario -->
+<section class="sec blk">
+  <svg class="ic rv" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2" stroke-linecap="round"/></svg>
+  <div class="ttl rv">Itinerario</div>
+  <div class="tm rv">1:30 p.m.</div><div class="big rv">Misa</div><p class="txt rv" style="margin:4px auto">Capilla de San José del Altillo</p>
+  <div class="tm rv">7:00 p.m.</div><div class="big rv">Recepción</div><p class="txt rv" style="margin:4px auto">Salón Nápoles</p>
+  <div class="strip"><div id="strip"></div></div>
+</section>
+
+<!-- Ubicaciones -->
+<section class="sec wine">
+  <svg class="ic rv" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.9-6.5-11A6.5 6.5 0 0112 3.5 6.5 6.5 0 0118.5 10c0 5.1-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>
+  <div class="ttl rv">Ubicaciones</div>
+  <div class="loc rv">
+    <div class="big gold">Ceremonia Religiosa</div><p class="txt" style="margin:6px auto">Capilla de San José del Altillo · 1:30 p.m.</p>
+    <div class="map"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3764.475081849772!2d-99.18216582451932!3d19.348571243358542!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d1fffaa28d5299%3A0x61e629e38968c706!2sCapilla%20de%20San%20Jos%C3%A9%20del%20Altillo!5e0!3m2!1ses-419!2smx!4v1796668210275!5m2!1ses-419!2smx" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+    <a class="btn" target="_blank" href="https://maps.app.goo.gl/sZzAnteFXDxaBqLn7">Abrir en Google Maps</a>
+  </div>
+  <div class="loc rv">
+    <div class="big gold">Recepción</div><p class="txt" style="margin:6px auto">Salón Nápoles · 7:00 p.m.<br>Av. Insurgentes Sur 1027, Col. Noche Buena, Benito Juárez, 03720 CDMX</p>
+    <div class="map"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3763.689790280195!2d-99.1764298!3d19.3825802!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d1ff9d0caf5351%3A0x103d1641b712dc9b!2sAv.%20Insurgentes%20Sur%201027%2C%20Noche%20Buena%2C%20Benito%20Ju%C3%A1rez%2C%2003720%20Ciudad%20de%20M%C3%A9xico%2C%20CDMX!5e0!3m2!1ses-419!2smx!4v1796668292546!5m2!1ses-419!2smx" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+    <a class="btn" target="_blank" href="https://maps.app.goo.gl/uFpLzfztKTdiDzeKA">Abrir en Google Maps</a>
+  </div>
+  <figure class="poster rv"><div class="pt">Locación oficial</div><img src="assets/6.jpg" alt="Yaretzi"><div class="pt">Te esperamos</div></figure>
+</section>
+
+<!-- Dress code -->
+<section class="sec blk">
+  <svg class="ic rv" viewBox="0 0 24 24"><path d="M9 3l3 2 3-2 4 3-2 3-2-1v11H8V8L6 9 4 6z" stroke-linejoin="round"/></svg>
+  <div class="ttl rv">Código de vestimenta</div>
+  <div class="fm gold rv">FORMAL</div>
+  <p class="txt rv" style="font-size:24px">El color vino se reserva para la festejada.</p>
+  <div class="frame rv"><img src="assets/7.jpg" alt="Yaretzi"></div>
+</section>
+
+<!-- Playlist -->
+<section class="sec wine">
+  <svg class="ic rv" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13" stroke-linecap="round"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
+  <div class="ttl rv">Banda sonora</div><div class="big gold rv">Nuestra Playlist</div>
+  <p class="txt rv">Ayúdame a crear la banda sonora perfecta agregando tus canciones favoritas para la pista de baile.</p>
+  <div class="rv" style="max-width:480px;margin:0 auto"><iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/playlist/1KLA19hrLXQdwDPlE1t4jg?utm_source=generator&si=70f9b59474a14394" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+  <a class="btn rv" target="_blank" href="https://open.spotify.com/playlist/1KLA19hrLXQdwDPlE1t4jg?si=0bbd46fd51754d3e&pt=86d6efa48aad25b5d33e4f2c689648d7">Agregar canciones</a>
+</section>
+
+<!-- Stack -->
+<section class="sec blk">
+  <div class="ttl rv">Detrás de cámaras</div><div class="big gold rv">Mis Favoritas</div>
+  <p class="hint rv" style="margin:14px 0 0">Toca la foto para ver la siguiente</p>
+  <div class="stack rv" id="stack" onclick="nxt()"></div>
+</section>
+
+<!-- Galería en vivo -->
+<section class="sec wine">
+  <svg class="ic rv" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="1.5"/><path d="M8 6l1.5-2.5h5L16 6"/><circle cx="12" cy="13" r="3.5"/></svg>
+  <div class="ttl rv">Momentos</div><div class="big gold rv">Galería en Vivo</div>
+  <p class="txt rv">Captura la magia de esta noche. Comparte las fotos y videos que tomes directamente en nuestro álbum digital.<br><small style="font:500 13px Montserrat;color:var(--g2)">Te sugerimos tener instalada la app de Google Drive.</small></p>
+  <a class="btn rv" target="_blank" href="https://drive.google.com/drive/folders/1tRRT_KrHbteInQLZPXbUitPcdwLVBDxc?usp=sharing">Subir mis fotos</a>
+</section>
+
+<!-- Regalos -->
+<section class="sec blk">
+  <svg class="ic rv" viewBox="0 0 24 24"><path d="M20 12v9a1 1 0 01-1 1H5a1 1 0 01-1-1v-9M12 22V7M12 7H7.5a2.5 2.5 0 010-5C9.6 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 000-5C14.4 2 12 7 12 7z" stroke-linecap="round"/></svg>
+  <div class="ttl rv">Mesa de regalos</div><div class="big gold rv">Sugerencias de Regalo</div>
+  <p class="txt rv">Tu presencia es mi mayor regalo, pero si deseas tener un detalle conmigo, he preparado esta opción:</p>
+  <a class="btn rv" target="_blank" href="https://mesaderegalos.liverpool.com.mx/milistaderegalos/60049645">Liverpool</a>
+  <div class="ttl rv" style="margin-top:14px;font-size:10px">Evento: 60049645</div>
+</section>
+
+<!-- RSVP -->
+<section class="sec wine">
+  <div id="pases" style="display:none">
+    <div class="ttl rv">Acceso al evento</div>
+    <div class="ticket rv"><div class="ttl" style="color:#2a0a10">Boleto especial</div><div class="big">Invitado Especial</div><div style="margin:10px 0;font:italic 19px 'Cormorant Garamond'">Pases asignados</div><b id="tc">0</b><div style="font:500 10px Montserrat;letter-spacing:2px;margin-top:14px">MUESTRA ESTA PANTALLA AL LLEGAR</div></div>
+  </div>
+  <svg class="ic rv" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3 6l9 7 9-7"/></svg>
+  <div class="ttl rv">RSVP</div><div class="big gold rv">Confirmar Asistencia</div>
+  <p class="txt rv">Agradeceremos tu confirmación lo antes posible.</p>
+  <div class="fg rv"><input class="in" id="rn" placeholder="Tu nombre y apellido"></div>
+  <div class="fg rv"><select class="in" id="rs"><option value="" disabled selected>¿Nos acompañarás?</option><option value="yes">Con gusto asistiré</option><option value="no">No me será posible asistir</option></select></div>
+  <div class="fg"><select class="in" id="rg" style="display:none"></select></div>
+  <button class="btn" onclick="rsvp()" style="margin-bottom:70px">Confirmar por WhatsApp</button>
+  <div class="ttl rv">Mensajes</div><div class="big gold rv">Muro de los Deseos</div>
+  <div class="fg rv" style="margin-top:26px"><input class="in" id="wn" placeholder="De parte de..."></div>
+  <div class="fg rv"><textarea class="in" id="wm" placeholder="Deja un lindo mensaje para Yaretzi..."></textarea></div>
+  <button class="btn" onclick="wish()" style="margin-bottom:60px">Enviar mensaje</button>
+  <figure class="poster rv"><div class="pt">Fin · Gracias por ser parte de la película</div><img src="assets/20.jpg" alt="Yaretzi"><div class="pn gold">Con amor, Yaretzi</div></figure>
+</section>
+</main>
+<footer>Invytia Premium Concierge</footer>
+
+<script>
+const $=s=>document.querySelector(s),au=$('#au'),mb=$('#mb');let pl=false;
+function tm(){pl?au.pause():au.play();pl=!pl;mb.textContent=pl?'❚❚':'▶'}
+function showInv(){$('#cover').classList.add('hide');au.play().then(()=>{pl=true;mb.textContent='❚❚'}).catch(()=>{mb.textContent='▶'})}
+function action(){
+  $('#board').classList.add('go');
+  setTimeout(()=>$('#flash').classList.add('on'),180);
+  setTimeout(()=>{$('#clap').classList.add('hide');document.body.classList.remove('lock');$('#main').style.display='block';mb.classList.add('show');window.scrollTo(0,0)},1100);
+}
+/* Reveal */
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+/* Destellos */
+for(let i=0;i<24;i++){const s=document.createElement('i'),z=6+Math.random()*12,d=9+Math.random()*10;s.style.cssText=`left:${Math.random()*100}vw;width:${z}px;height:${z}px;animation-duration:${d}s;animation-delay:${Math.random()*d}s`;$('#sp').appendChild(s)}
+/* Calendario Feb 2027 */
+(()=>{const g=$('#grid');'DLMMJVS'.split('').forEach(l=>g.innerHTML+=`<i>${l}</i>`);const f=new Date(2027,1,1).getDay();for(let i=0;i<f;i++)g.innerHTML+='<span></span>';for(let d=1;d<=28;d++)g.innerHTML+=`<span class="${d==6?'on':''}">${d}</span>`})();
+/* Tira de película (fotos 8-13) y stack (14-20) */
+(()=>{let h='';for(let k=0;k<2;k++)for(let i=8;i<=13;i++)h+=`<img src="assets/${i}.jpg" alt="Yaretzi">`;$('#strip').innerHTML=h;
+let s='';for(let i=14;i<=20;i++)s+=`<div><img src="assets/${i}.jpg" alt="Yaretzi"></div>`;$('#stack').innerHTML=s})();
+let cur=0;
+function upd(){const c=document.querySelectorAll('#stack div'),n=c.length;c.forEach((e,i)=>{const d=(i-cur+n)%n;e.style.transition='transform .5s,opacity .5s';e.style.zIndex=10-d;e.style.opacity=d<3?1-d*.25:0;e.style.transform=`translateY(${Math.min(d,3)*14}px) scale(${1-Math.min(d,3)*.05})`})}
+function nxt(){const c=document.querySelectorAll('#stack div'),e=c[cur];e.style.transform='translateY(-90px) scale(1.05)';e.style.opacity=0;setTimeout(()=>{cur=(cur+1)%c.length;upd()},300)}
+upd();
+/* Cuenta atrás */
+(()=>{const t=new Date('2027-02-06T13:30:00-06:00').getTime(),p=n=>String(n).padStart(2,'0');
+function u(){let x=Math.max(0,t-Date.now());$('#d').textContent=p(Math.floor(x/864e5));$('#h').textContent=p(Math.floor(x%864e5/36e5));$('#m').textContent=p(Math.floor(x%36e5/6e4));$('#s').textContent=p(Math.floor(x%6e4/1e3))}
+u();setInterval(u,1000)})();
+/* Pases (?p=) */
+const q=new URLSearchParams(location.search);let pa=parseInt(q.get('p'))||parseInt(q.get('pases'))||0;
+const wa='525537344122';
+if(pa>0){$('#pases').style.display='block';$('#tc').textContent=pa}else pa=10;
+$('#rs').addEventListener('change',e=>{const g=$('#rg');if(e.target.value=='yes'){g.style.display='block';g.innerHTML='<option value="" disabled selected>¿Cuántas personas asisten?</option>';for(let i=1;i<=pa;i++)g.innerHTML+=`<option value="${i}">${i} persona${i>1?'s':''}</option>`}else{g.style.display='none';g.value=''}});
+function rsvp(){const n=$('#rn').value.trim(),s=$('#rs').value,g=$('#rg').value;
+if(!n||!s){alert('Por favor, ingresa tu nombre y selecciona una opción.');return}
+if(s=='yes'&&!g){alert('Por favor, indica cuántas personas asistirán.');return}
+const m=s=='yes'?`¡Hola! Soy ${n}. Sí, confirmo con gusto mi asistencia a los XV años de Yaretzi. Seremos ${g} persona(s) en total.`:`¡Hola! Soy ${n}. Lamentablemente no me será posible asistir a los XV años de Yaretzi. Agradezco mucho la invitación.`;
+window.open(`https://wa.me/${wa}?text=${encodeURIComponent(m)}`,'_blank')}
+function wish(){const n=$('#wn').value.trim(),w=$('#wm').value.trim();if(!n||!w){alert('Por favor, ingresa tu nombre y tu mensaje.');return}
+window.open(`https://wa.me/${wa}?text=${encodeURIComponent(`Hola Yaretzi, soy ${n}. Te envío este mensaje con mucho cariño:\n\n“${w}”`)}`,'_blank')}
+</script>
+</body>
+</html>
