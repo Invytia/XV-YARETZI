@@ -11,7 +11,7 @@
 html{scroll-behavior:smooth}
 body{font-family:'Montserrat',sans-serif;background:var(--k);color:var(--c);overflow-x:hidden}
 body.lock{overflow:hidden;height:100vh}
-.gold{background:linear-gradient(90deg,#b8902a,#fff3b0,#d4af37,#fff3b0,#b8902a);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite}
+.gold{display:inline-block;max-width:100%;padding:.12em .3em .28em;background:linear-gradient(90deg,#b8902a,#fff3b0,#d4af37,#fff3b0,#b8902a);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite}
 @keyframes shine{to{background-position:-250% 0}}
 @keyframes pulse{50%{box-shadow:0 0 35px 8px rgba(212,175,55,.6)}}
 @keyframes bulb{50%{border-color:var(--g);box-shadow:0 0 18px rgba(212,175,55,.7)}}
@@ -42,7 +42,7 @@ body.lock{overflow:hidden;height:100vh}
 #flash.on{animation:flash .7s}
 /* HERO */
 .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding:30px 20px 90px;position:relative;overflow:hidden;background:linear-gradient(rgba(10,5,6,.2),rgba(10,5,6,.9)),url(assets/1.jpg) center/cover}
-.beam{position:absolute;top:-10%;width:45vw;height:120%;background:linear-gradient(rgba(255,240,180,.4),transparent 70%);clip-path:polygon(45% 0,55% 0,100% 100%,0 100%);transform-origin:50% 0;animation:sw 7s ease-in-out infinite alternate;mix-blend-mode:screen}
+.beam{position:absolute;top:-10%;width:45vw;height:120%;background:linear-gradient(rgba(255,240,180,.4),transparent 70%);clip-path:polygon(45% 0,55% 0,100% 100%,0 100%);transform-origin:50% 0;animation:sw 7s ease-in-out infinite alternate}
 .hero h1{font-size:clamp(78px,24vw,130px);position:relative;filter:drop-shadow(0 4px 12px #000)}
 /* SECCIONES */
 .sec{padding:90px 20px;text-align:center;position:relative;overflow:hidden}
@@ -104,9 +104,27 @@ footer{padding:40px 20px 90px;text-align:center;background:#000;font-size:10px;l
 #sp{position:fixed;inset:0;pointer-events:none;z-index:1500;overflow:hidden}
 #sp i{position:absolute;bottom:-30px;opacity:0;background:url('data:image/svg+xml;utf8,<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 0C12 5.5 16.5 10 22 10C16.5 10 12 14.5 12 20C12 14.5 7.5 10 2 10C7.5 10 12 5.5 12 0Z" fill="%23f6e7a9"/></svg>') center/contain no-repeat;animation:up linear infinite}
 #main{display:none}
+.sec{padding-left:26px;padding-right:26px}
+.sec::before,.sec::after{content:'';position:absolute;top:0;bottom:0;width:14px;z-index:0;opacity:.8;background:radial-gradient(circle at 50% 50%,#e8e0d0 0 3px,transparent 3.5px) 0 0/14px 20px repeat-y,#000}
+.sec::before{left:0}.sec::after{right:0}
+.strip{margin:40px -26px}
+.tw{animation:tw 2.6s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:.75;transform:scale(1.25)}}
+.sec>*{position:relative;z-index:1}
+.sec>.dec,.hero>.dec{position:absolute;z-index:0}
+.dec{width:72px;height:72px;color:var(--g);opacity:.3;pointer-events:none}
+#main *{animation-play-state:paused}
+#main .vis,#main .vis *{animation-play-state:running}
+.hero>.dec{z-index:1;opacity:.55}
+.spin{animation:rot 16s linear infinite}
+.wob{animation:wob 4s ease-in-out infinite;transform-origin:50% 80%}
+@keyframes rot{to{transform:rotate(360deg)}}
+@keyframes wob{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(10deg)}}
+.dv{display:flex;justify-content:center;align-items:center;gap:22px;padding:10px 0;background:#000;border-top:10px dotted #e8e0d0;border-bottom:10px dotted #e8e0d0;color:var(--g)}
+.dv svg{width:30px;height:30px}
 .ttl,.big,.txt,.tag{max-width:100%;overflow-wrap:break-word}
 @media(max-width:420px){
-.sec{padding:70px 16px}
+.sec{padding:70px 22px}.strip{margin:40px -22px}
 .btn{padding:15px 20px;letter-spacing:2px;max-width:100%;white-space:normal;line-height:1.4}
 .cd{gap:6px}.cd div{min-width:56px;padding:10px 4px}.cd b{font-size:24px}
 .big{font-size:30px}.txt{font-size:20px}
@@ -117,7 +135,14 @@ footer{padding:40px 20px 90px;text-align:center;background:#000;font-size:10px;l
 }
 </style>
 </head>
-<body class="lock">
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="reel" viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="32" cy="32" r="5" fill="currentColor"/><g fill="currentColor"><circle cx="32" cy="15" r="7"/><circle cx="48.2" cy="26.8" r="7"/><circle cx="42" cy="45.8" r="7"/><circle cx="22" cy="45.8" r="7"/><circle cx="15.8" cy="26.8" r="7"/></g></symbol>
+<symbol id="clap" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><g transform="rotate(-14 6 24)"><rect x="6" y="14" width="52" height="10"/><path d="M16 14l-6 10M28 14l-6 10M40 14l-6 10M52 14l-6 10"/></g><rect x="6" y="27" width="52" height="29"/><path d="M6 37h52M16 27l-6 10M28 27l-6 10M40 27l-6 10M52 27l-6 10"/></g></symbol>
+<symbol id="star" viewBox="0 0 24 24"><path d="M12 1.5l3 7 7.5.6-5.7 4.9 1.8 7.4L12 17.4 5.4 21.4l1.8-7.4L1.5 9.1 9 8.5z" fill="currentColor"/></symbol>
+<symbol id="cam" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><rect x="6" y="28" width="34" height="24" rx="3"/><path d="M40 36l16-9v26l-16-9"/><circle cx="19" cy="17" r="9"/><circle cx="37" cy="17" r="9"/></g></symbol>
+<symbol id="tkt" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M6 16h52v10a6 6 0 000 12v10H6V38a6 6 0 000-12z"/><path d="M42 16v32" stroke-dasharray="4 4"/></g></symbol>
+</defs></svg>
 <audio id="au" src="assets/song.mp3" loop></audio>
 <div id="sp"></div><div id="flash"></div>
 <button id="mb" onclick="tm()" aria-label="Música">❚❚</button>
@@ -131,8 +156,8 @@ footer{padding:40px 20px 90px;text-align:center;background:#000;font-size:10px;l
 </div>
 
 <!-- Claqueta -->
-<div id="clap">
-  <div class="board" id="board" onclick="action()">
+<div id="clap" style="touch-action:manipulation;-webkit-tap-highlight-color:transparent">
+  <div class="board" id="board">
     <div class="stick"></div>
     <div class="slate">
       <div class="t">MIS XV</div>
@@ -275,20 +300,62 @@ footer{padding:40px 20px 90px;text-align:center;background:#000;font-size:10px;l
   <figure class="poster rv"><div class="pt">Fin · Gracias por ser parte de la película</div><img src="assets/20.jpg" alt="Yaretzi"><div class="pn gold">Con amor, Yaretzi</div></figure>
 </section>
 </main>
-<footer>Invytia Premium Concierge</footer>
+<footer style="display:none">Invytia Premium Concierge</footer>
 
 <script>
 const $=s=>document.querySelector(s),au=$('#au'),mb=$('#mb');let pl=false;
 function tm(){pl?au.pause():au.play();pl=!pl;mb.textContent=pl?'❚❚':'▶'}
-function showInv(){$('#cover').classList.add('hide');au.play().then(()=>{pl=true;mb.textContent='❚❚'}).catch(()=>{mb.textContent='▶'})}
-function action(){
-  $('#board').classList.add('go');
-  setTimeout(()=>$('#flash').classList.add('on'),180);
-  setTimeout(()=>{$('#clap').classList.add('hide');document.body.classList.remove('lock');$('#main').style.display='block';mb.classList.add('show');window.scrollTo(0,0)},1100);
+let opened=false,started=false;
+function showInv(){
+  if(started)return;started=true;
+  $('#cover').classList.add('hide');
+  setTimeout(()=>{$('#cover').style.display='none'},1300);
+  try{const r=au.play();if(r&&r.then)r.then(()=>{pl=true;mb.textContent='❚❚'}).catch(()=>{mb.textContent='▶'})}catch(e){mb.textContent='▶'}
+  setTimeout(openInv,4000); /* si no tocan la claqueta, abre sola */
 }
+function revealMain(){
+  try{
+    document.body.classList.remove('lock');
+    $('#main').style.display='block';
+    $('#clap').style.display='none';$('#cover').style.display='none';
+    document.querySelector('footer').style.display='block';
+    mb.classList.add('show');
+    window.scrollTo(0,0);
+  }catch(e){$('#main').style.display='block'}
+}
+function openInv(){
+  if(opened)return;opened=true;
+  try{$('#board').classList.add('go');setTimeout(()=>$('#flash').classList.add('on'),160)}catch(e){}
+  setTimeout(revealMain,900);
+}
+window.addEventListener('load',()=>{
+  $('#cover button').addEventListener('click',showInv);
+  $('#clap').addEventListener('click',openInv);
+  $('#clap').addEventListener('touchend',e=>{e.preventDefault();openInv()},{passive:false});
+});
 /* Reveal */
-const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
-document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+if('IntersectionObserver' in window){const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.08});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el))}else document.querySelectorAll('.rv').forEach(el=>el.classList.add('in'));
+/* Decoraciones de cine */
+const mk=(n,c,st)=>{const e=document.createElementNS('http://www.w3.org/2000/svg','svg');e.setAttribute('class',c);if(st)e.setAttribute('style',st);e.innerHTML=`<use href="#${n}"/>`;return e};
+document.querySelectorAll('.sec').forEach((s,i)=>{const L=i%2;
+s.appendChild(mk('reel','dec spin',`top:28px;${L?'right':'left'}:-12px`));
+s.appendChild(mk('clap','dec wob',`bottom:36px;${L?'left':'right'}:-6px`));
+s.appendChild(mk('reel','dec spin',`top:46%;${L?'left':'right'}:-34px;width:96px;height:96px`));
+s.appendChild(mk(L?'cam':'tkt','dec wob',`top:22%;${L?'right':'left'}:22px;width:54px;height:54px`));
+s.appendChild(mk('clap','dec wob',`bottom:24%;${L?'right':'left'}:22px;width:56px;height:56px`));
+[['top:12%;left:48%',22],['top:62%;right:20%',18],['bottom:10%;left:30%',24],['top:34%;left:14%',16]].forEach(([p,z],k)=>s.appendChild(mk('star','dec tw',`${p};width:${z}px;height:${z}px;animation-delay:${k*.6}s`)));
+s.before(Object.assign(document.createElement('div'),{className:'dv'}));
+const d=s.previousElementSibling;['reel','clap','reel','clap','reel'].forEach((n,k)=>d.appendChild(mk(n,k%2?'wob':'spin')))});
+const hr=document.querySelector('.hero');
+hr.appendChild(mk('clap','dec wob','top:22px;left:14px;width:64px;height:64px'));
+hr.appendChild(mk('reel','dec spin','top:22px;right:14px;width:64px;height:64px'));
+hr.appendChild(mk('cam','dec wob','top:26%;left:12px;width:56px;height:56px'));
+hr.appendChild(mk('tkt','dec wob','top:30%;right:12px;width:56px;height:56px'));
+[['top:14%;left:42%',26],['top:40%;left:50%',18],['top:22%;right:26%',20]].forEach(([p,z],k)=>hr.appendChild(mk('star','dec tw',`${p};width:${z}px;height:${z}px;animation-delay:${k*.7}s`)));
+/* Solo anima lo que está en pantalla */
+if('IntersectionObserver' in window){const vo=new IntersectionObserver(e=>e.forEach(x=>x.target.classList.toggle('vis',x.isIntersecting)),{rootMargin:'80px'});
+document.querySelectorAll('.hero,.sec,.dv').forEach(el=>vo.observe(el))}else document.querySelectorAll('.hero,.sec,.dv').forEach(el=>el.classList.add('vis'));
 /* Destellos */
 for(let i=0;i<24;i++){const s=document.createElement('i'),z=6+Math.random()*12,d=9+Math.random()*10;s.style.cssText=`left:${Math.random()*100}vw;width:${z}px;height:${z}px;animation-duration:${d}s;animation-delay:${Math.random()*d}s`;$('#sp').appendChild(s)}
 /* Calendario Feb 2027 */
